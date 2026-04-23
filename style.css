@@ -1,0 +1,126 @@
+:root {
+    --neon-green: #39FF14;
+    --neon-purple: #8A2BE2;
+    --bg-dark: #0a0a0a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('img/pexels-markusspiske-1089438.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif; /* Fonte mais profissional para leitura */
+    color: white;
+}
+
+/* Container com efeito de vidro */
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 90%;
+    max-width: 1000px;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.5);
+}
+
+.titulo {
+    font-family: "Courier Prime", monospace;
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Fonte fluida */
+    text-align: center;
+    margin-bottom: 2.5rem;
+    color: var(--neon-green);
+    text-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
+}
+
+.titulo span { color: white; }
+
+.conteiner {
+    display: flex;
+    flex-wrap: wrap; /* Importante para o celular */
+    gap: 2rem;
+}
+
+.apresentacao {
+    flex: 1;
+    min-width: 300px;
+}
+
+.subtitulo {
+    font-family: "Courier Prime", monospace;
+    color: var(--neon-purple);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px rgba(138, 43, 226, 0.3);
+}
+
+.texto-principal {
+    line-height: 1.6;
+    font-size: 1.1rem;
+    color: #e0e0e0;
+    margin-bottom: 1rem;
+}
+
+.texto-apoio {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* Navegação */
+.navegacao {
+    flex: 1;
+    min-width: 250px;
+}
+
+.buttons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.nav-button {
+    text-decoration: none;
+    color: white;
+    font-family: "Courier Prime", monospace;
+    font-weight: bold;
+    padding: 1rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+/* Efeito de Hover moderno */
+.nav-button:hover {
+    background: var(--neon-purple);
+    border-color: var(--neon-purple);
+    transform: translateX(10px); /* Botão "corre" pro lado ao passar o mouse */
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.4);
+}
+
+.nav-button:active {
+    transform: scale(0.95);
+}
+
+/* Ajuste para telas pequenas */
+@media (max-width: 768px) {
+    .glass-container { padding: 1.5rem; }
+    .apresentacao { text-align: center; }
+    .nav-button:hover { transform: translateY(-5px); }
+}

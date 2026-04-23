@@ -1,0 +1,172 @@
+:root {
+    --neon-purple: #8A2BE2;
+    --neon-green: #39FF14;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                url('img/pexels-markusspiske-1089438.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    padding: 20px;
+}
+
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 900px;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.5);
+}
+
+.titulo {
+    font-family: "Courier Prime", monospace;
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--neon-purple);
+    text-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+}
+
+.titulo span { color: white; }
+
+.conteiner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+}
+
+/* Lado da Imagem e WhatsApp */
+.imagem-contato {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.imagem-contato img {
+    width: 80%;
+    max-width: 250px;
+    margin-bottom: 1.5rem;
+}
+
+.links-diretos p {
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    color: #ccc;
+}
+
+.btn-whatsapp {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-family: "Courier Prime", monospace;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.btn-whatsapp:hover {
+    background: var(--neon-green);
+    color: black;
+    box-shadow: 0 0 15px var(--neon-green);
+}
+
+/* Lado do Formulário */
+form {
+    flex: 1.2;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+label {
+    font-family: "Courier Prime", monospace;
+    color: var(--neon-green);
+    font-size: 0.9rem;
+}
+
+input, textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    transition: var(--transition);
+}
+
+input:focus, textarea:focus {
+    border-color: var(--neon-purple);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-enviar {
+    background: var(--neon-purple);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: "Courier Prime", monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+.btn-enviar:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+}
+
+footer {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-button {
+    text-decoration: none;
+    color: #888;
+    font-family: "Courier Prime", monospace;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.nav-button:hover { color: white; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .glass-container { padding: 1.5rem; }
+    .imagem-contato { display: none; } /* Esconde imagem no mobile para focar no form */
+}

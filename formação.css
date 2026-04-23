@@ -1,0 +1,142 @@
+:root {
+    --neon-purple: #8A2BE2;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('img/pexels-markusspiske-1089438.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    padding: 20px;
+}
+
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 800px;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.5);
+}
+
+.titulo {
+    font-family: "Courier Prime", monospace;
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--neon-purple);
+    text-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+}
+
+.titulo span { color: white; }
+
+/* Estilo dos Cards de Formação */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.formacao-card {
+    display: flex;
+    gap: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--neon-purple);
+    transition: var(--transition);
+}
+
+.formacao-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(1.02);
+}
+
+.icon-box {
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+}
+
+.info h3 {
+    font-family: "Courier Prime", monospace;
+    color: var(--neon-purple);
+    margin-bottom: 0.5rem;
+}
+
+.instituicao {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+.detalhes {
+    font-size: 0.95rem;
+    color: #ccc;
+    line-height: 1.4;
+}
+
+.idiomas-list {
+    list-style: none;
+}
+
+.idiomas-list li {
+    margin-bottom: 0.5rem;
+}
+
+.badge {
+    font-size: 0.7rem;
+    background: rgba(138, 43, 226, 0.2);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 10px;
+    text-transform: uppercase;
+}
+
+footer {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-button {
+    text-decoration: none;
+    color: white;
+    font-family: "Courier Prime", monospace;
+    font-weight: bold;
+    padding: 0.8rem 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.nav-button:hover {
+    background: white;
+    color: black;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .glass-container { padding: 1.5rem; }
+    .formacao-card { flex-direction: column; gap: 0.5rem; }
+}
